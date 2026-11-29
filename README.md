@@ -62,6 +62,36 @@ print(result.reconstructed)
 print(result.kl_divergence, result.ambiguity_gap, result.converged)
 ```
 
+## Live Jev API (`JevForwardModel`)
+
+`vej` includes a direct adapter for TypeSafe AI's live Jev `/v1/systemone` endpoint:
+
+```python
+import os
+from vej import JevForwardModel, SchemaSpec, invert_detailed
+
+os.environ["JEV_API_KEY"] = "apikey_..."
+
+jev = JevForwardModel(
+    questions={
+        "intent": {
+            "type": "choice",
+            "instructions": "What trading action is requested?",
+            "criteria": {"buy": "Buying", "sell": "Selling", "hold": "Holding"},
+        },
+        "enabled": {
+            "type": "noul",
+            "instructions": "Is the strategy active?",
+            "criteria": {"true": "Enabled is true", "false": "Enabled is false"},
+        },
+    }
+)
+
+obs_probs = jev.predict_probs({"intent": "sell", "enabled": True})
+res = invert_detailed(obs_probs, model=jev, schema=schema, method="exact")
+print(res.reconstructed)  # {"intent": "sell", "enabled": True}
+```
+
 ## CLI
 
 ```bash

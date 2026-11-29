@@ -22,6 +22,7 @@ from vej.json_space import (
     canonicalize_json,
     mdl_complexity,
 )
+from vej.jev_client import JevForwardModel, flatten_jev_answers
 from vej.learned import (
     DEFAULT_INVERSE_SCHEMA,
     LearnedInverseModel,
@@ -226,6 +227,7 @@ __all__ = [
     "ForwardModel",
     "InversionCandidate",
     "InversionResult",
+    "JevForwardModel",
     "LearnedInverseModel",
     "LinearSoftmaxModel",
     "MLPSystem1Model",
@@ -234,6 +236,7 @@ __all__ = [
     "__version__",
     "canonicalize_json",
     "featurize_json",
+    "flatten_jev_answers",
     "get_default_model",
     "get_pretrained_inverse_model",
     "invert",
